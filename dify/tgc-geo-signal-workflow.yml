@@ -1,0 +1,70 @@
+app:
+  name: TopGEOClaim Public Homepage & llms.txt Availability Check
+  mode: workflow
+  icon: "🔍"
+  description: "Minimal workflow restricted to manually allowlisted public https:// origins only (configured via the Start node select options; edit the allowlist to add your own trusted public site). Checks HTTP status codes for Homepage and /llms.txt only (no HTML/JSON-LD parsing). Security boundary: native Dify HTTP nodes do not enforce geo_probe.py pinned-IP SSRF, redirect blocking, or 256 KiB download caps; never switch this to free-form untrusted URL input. No AI ranking or citation guarantees."
+kind: app
+version: 0.1.5
+workflow:
+  graph:
+    nodes:
+      - id: start-node
+        data:
+          type: start
+          title: Start
+          variables:
+            - variable: target_origin
+              label: Trusted Public https:// Origin (Manual Allowlist Only)
+              type: select
+              required: true
+              default: "https://example.com"
+              options:
+                - "https://example.com"
+      - id: fetch-home
+        data:
+          type: http-request
+          title: Fetch Public Homepage
+          method: get
+          url: "{{#start-node.target_origin#}}"
+          timeout:
+            connect: 5
+            read: 8
+      - id: fetch-llms
+        data:
+          type: http-request
+          title: Fetch /llms.txt
+          method: get
+          url: "{{#start-node.target_origin#}}/llms.txt"
+          timeout:
+            connect: 5
+            read: 8
+      - id: format-check-link
+        data:
+          type: template-transform
+          title: Build Public Check Reference
+          variables:
+            - variable: home_code
+              value_selector: ["fetch-home", "status_code"]
+            - variable: llms_code
+              value_selector: ["fetch-llms", "status_code"]
+          template: "https://app.topgeoclaim.com (homepage={{ home_code }}, llms_txt={{ llms_code }}; observable availability only, no AI ranking or citation guarantees)"
+      - id: end-node
+        data:
+          type: end
+          title: Output Availability
+          outputs:
+            - variable: homepage_status
+              value_selector: ["fetch-home", "status_code"]
+            - variable: llms_status
+              value_selector: ["fetch-llms", "status_code"]
+            - variable: public_check_reference
+              value_selector: ["format-check-link", "output"]
+    edges:
+      - source: start-node
+        target: fetch-home
+      - source: fetch-home
+        target: fetch-llms
+      - source: fetch-llms
+        target: format-check-link
+      - source: format-check-link
+        target: end-node

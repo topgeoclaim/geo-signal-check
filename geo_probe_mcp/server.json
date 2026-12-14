@@ -1,0 +1,17 @@
+{
+  "name": "topgeoclaim-geo-probe",
+  "version": "0.1.0",
+  "status": "local-prepublish",
+  "description": "Read-only public website inspector for observable AI-search technical readability signals (robots.txt, llms.txt, sitemap.xml, JSON-LD). Score is a rule count, not a ranking or citation prediction.",
+  "license": "MIT",
+  "transport": {
+    "type": "stdio",
+    "command": "python",
+    "args": ["geo_probe_mcp/mcp_server.py"]
+  },
+  "packaging": {
+    "local_manifest": "pyproject.toml",
+    "entry_point": "geo-probe-mcp",
+    "registry_publication_note": "Public repository and registry URLs are intentionally omitted until public release is approved and created."
+  }
+}

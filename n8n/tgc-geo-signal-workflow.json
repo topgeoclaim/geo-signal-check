@@ -1,0 +1,150 @@
+{
+  "name": "Public Website GEO & AI Readability Signal Check (TopGEOClaim)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Public Website GEO Signal Check (Manual Trusted Allowlist Only)\n\nChecks observable public technical readability signals on **manually allowlisted public `https://` origins only**:\n- Pre-flight Code node enforces an explicit `ALLOWED_ORIGINS` list (default: `https://example.com`), strips query/fragment, and rejects non-HTTPS, localhost, and literal IPs **before** any HTTP request runs.\n- Checks Homepage HTML (JSON-LD & meta description) and `/llms.txt` availability (both truncated to 262,144 chars in JS).\n\n**Security boundary:** Native n8n HTTP Request nodes do **not** inherit `geo_probe.py`'s pinned-IP DNS/SSRF guard or socket-level 256 KiB download cap. Edit `ALLOWED_ORIGINS` manually for your own trusted public sites only. For arbitrary or untrusted URLs, run `geo_probe.py` directly.\n\n*Scope notice: Observable technical metadata only. Any gap count is a rule count, not a ranking or citation prediction.*",
+        "height": 380,
+        "width": 420
+      },
+      "id": "note-intro",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 60]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 500]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-url",
+              "name": "origin",
+              "value": "https://example.com",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "set-target",
+      "name": "Set Trusted Public Origin",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 500]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Manually edit ALLOWED_ORIGINS with your own trusted public https:// origins only.\nconst ALLOWED_ORIGINS = ['https://example.com'];\nconst raw = String($json.origin || '').trim().split('#')[0].split('?')[0].replace(/\\/+$/, '');\nif (!/^https:\\/\\/[a-z0-9.-]+$/i.test(raw)) {\n  throw new Error('Only clean https:// public host origins without credentials or query strings are allowed.');\n}\nconst host = raw.slice('https://'.length).toLowerCase();\nif (host === 'localhost' || host.endsWith('.local') || /^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(host) || host.includes(':')) {\n  throw new Error('Localhost and literal IP addresses are blocked.');\n}\nif (!ALLOWED_ORIGINS.includes(raw)) {\n  throw new Error('Origin is not in the manual ALLOWED_ORIGINS allowlist. Add trusted origins explicitly in this node.');\n}\nreturn [{ json: { origin: raw } }];"
+      },
+      "id": "validate-origin",
+      "name": "Validate Trusted Origin",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [580, 500]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.origin }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 8000
+        }
+      },
+      "id": "http-home",
+      "name": "Fetch Homepage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [820, 400]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.origin }}/llms.txt",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 8000
+        }
+      },
+      "id": "http-llms",
+      "name": "Fetch llms.txt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [820, 600]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "id": "merge-checks",
+      "name": "Merge Checks",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1060, 500]
+    },
+    {
+      "parameters": {
+        "jsCode": "const home = $('Fetch Homepage').first().json;\nconst llms = $('Fetch llms.txt').first().json;\nconst cleanOrigin = String($('Validate Trusted Origin').first().json.origin || '');\nconst html = typeof home.body === 'string' ? home.body.slice(0, 262144) : '';\nconst llmsText = typeof llms.body === 'string' ? llms.body.slice(0, 262144) : '';\nconst hasJsonLd = /application\\/ld\\+json/i.test(html);\nconst hasMetaDesc = /<meta[^>]+name=[\"']description[\"']/i.test(html);\nconst hasLlmsTxt = llms.statusCode === 200 && llmsText.trim().length >= 20;\nconst gaps = [];\nif (!hasJsonLd) gaps.push('MISSING_JSONLD_SCHEMA');\nif (!hasLlmsTxt) gaps.push('MISSING_LLMS_TXT');\nif (!hasMetaDesc) gaps.push('MISSING_META_DESCRIPTION');\nreturn [{\n  json: {\n    target_url: cleanOrigin,\n    homepage_status: home.statusCode || 0,\n    has_jsonld: hasJsonLd,\n    has_llms_txt: hasLlmsTxt,\n    has_meta_description: hasMetaDesc,\n    gaps,\n    gap_count: gaps.length,\n    score_note: 'rule count, not a ranking or citation prediction',\n    signal_triggered: gaps.length > 0,\n    public_check_url: 'https://app.topgeoclaim.com',\n    compliance_note: 'Observable public technical readability signals only. No AI ranking or citation guarantees.'\n  }\n}];"
+      },
+      "id": "code-eval",
+      "name": "Evaluate GEO Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1300, 500]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Set Trusted Public Origin", "type": "main", "index": 0 }]]
+    },
+    "Set Trusted Public Origin": {
+      "main": [[{ "node": "Validate Trusted Origin", "type": "main", "index": 0 }]]
+    },
+    "Validate Trusted Origin": {
+      "main": [[
+        { "node": "Fetch Homepage", "type": "main", "index": 0 },
+        { "node": "Fetch llms.txt", "type": "main", "index": 0 }
+      ]]
+    },
+    "Fetch Homepage": {
+      "main": [[{ "node": "Merge Checks", "type": "main", "index": 0 }]]
+    },
+    "Fetch llms.txt": {
+      "main": [[{ "node": "Merge Checks", "type": "main", "index": 1 }]]
+    },
+    "Merge Checks": {
+      "main": [[{ "node": "Evaluate GEO Signals", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
