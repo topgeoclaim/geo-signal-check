@@ -1,0 +1,38 @@
+name: TopGEOClaim GEO Signal Check
+description: Read-only check of public AI-search readability signals. A rule count, not a ranking prediction.
+author: TopGEOClaim
+branding:
+  icon: search
+  color: gray-dark
+inputs:
+  url:
+    description: Public website URL to inspect
+    required: true
+  min-score:
+    description: Fail the step when the readiness score is below this number (0 never fails)
+    required: false
+    default: '0'
+outputs:
+  score:
+    description: Readiness score from 0 to 100
+    value: ${{ steps.probe.outputs.score }}
+  report:
+    description: Path to the JSON report
+    value: ${{ steps.probe.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: probe
+      shell: bash
+      env:
+        TARGET_URL: ${{ inputs.url }}
+        MIN_SCORE: ${{ inputs.min-score }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        report="${RUNNER_TEMP:-.}/geo-signal-report.json"
+        python3 -I "$ACTION_DIR/geo_probe.py" --pretty -- "$TARGET_URL" > "$report"
+        cat "$report"
+        score=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["technical_readiness_score"])' "$report")
+        echo "score=$score" >> "$GITHUB_OUTPUT"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        python3 -I -c 'import sys; s,m=int(sys.argv[1]),int(sys.argv[2]); sys.exit(f"score {s} is below min-score {m}" if s < m else 0)' "$score" "$MIN_SCORE"

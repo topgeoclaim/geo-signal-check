@@ -553,23 +553,33 @@ def fetch_url(
 
 
 def parse_robots_blocks(robots_text: str) -> list[str]:
-    """Identify AI crawlers explicitly disallowed at root '/' in robots.txt."""
-    blocked: list[str] = []
-    current_agents: list[str] = []
-    for raw_line in robots_text.splitlines():
+    """Return AI crawlers that robots.txt disallows at root '/' (grouping as in RFC 9309)."""
+    groups: list[tuple[set[str], set[tuple[str, str]]]] = []
+    in_agent_run = False
+    for raw_line in robots_text.lstrip("\ufeff").splitlines():
         line = raw_line.split("#", 1)[0].strip()
-        if not line or ":" not in line:
+        if ":" not in line:
             continue
         key, val = [part.strip() for part in line.split(":", 1)]
-        low_key = key.lower()
-        if low_key == "user-agent":
-            current_agents = [val]
-        elif low_key == "disallow" and val == "/":
-            for agent in AI_CRAWLER_AGENTS:
-                for cur in current_agents:
-                    if cur.lower() == agent.lower() or cur == "*":
-                        if agent not in blocked:
-                            blocked.append(agent)
+        key = key.lower()
+        if key == "user-agent":
+            if not in_agent_run:
+                groups.append((set(), set()))
+                in_agent_run = True
+            groups[-1][0].add(val.lower())
+        elif key in ("allow", "disallow") and groups:
+            in_agent_run = False
+            groups[-1][1].add((key, val))
+
+    blocked: list[str] = []
+    for agent in AI_CRAWLER_AGENTS:
+        # A crawler follows the groups that name it; '*' applies only when none does.
+        matching = [rules for names, rules in groups if agent.lower() in names]
+        if not matching:
+            matching = [rules for names, rules in groups if "*" in names]
+        merged = set().union(*matching)
+        if ("disallow", "/") in merged and ("allow", "/") not in merged:
+            blocked.append(agent)
     return blocked
 
 

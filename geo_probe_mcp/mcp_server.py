@@ -192,6 +192,9 @@ def run_stdio(stream: BinaryIO) -> int:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     return run_stdio(sys.stdin.buffer)
 
 

@@ -284,5 +284,41 @@ class SSRFAndValidationTests(unittest.TestCase):
         self.assertEqual(captured[2]["result"]["serverInfo"]["name"], "topgeoclaim-geo-probe")
 
 
+class RobotsGroupingTests(unittest.TestCase):
+    def test_consecutive_user_agent_lines_share_rules(self) -> None:
+        text = "User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /\n"
+        self.assertEqual(geo_probe.parse_robots_blocks(text), ["GPTBot", "ClaudeBot"])
+
+    def test_named_group_overrides_wildcard(self) -> None:
+        text = "User-agent: *\nDisallow: /\n\nUser-agent: GPTBot\nAllow: /\n"
+        blocked = geo_probe.parse_robots_blocks(text)
+        self.assertNotIn("GPTBot", blocked)
+        self.assertIn("ClaudeBot", blocked)
+
+    def test_partial_disallow_is_not_a_block(self) -> None:
+        text = "User-agent: *\nDisallow: /private/\n"
+        self.assertEqual(geo_probe.parse_robots_blocks(text), [])
+
+
+class LlmsTextTests(unittest.TestCase):
+    TEXT = "# Example site\n\nA plain summary of the pages."
+
+    def result(self, body: str, content_type: str, status: int = 200) -> dict:
+        return {"ok": status == 200, "status": status, "content_type": content_type, "body": body}
+
+    def test_accepts_plain_text_and_markdown(self) -> None:
+        for media in ("text/plain", "text/markdown; charset=utf-8"):
+            self.assertTrue(geo_probe.has_llms_text(self.result("\ufeff" + self.TEXT, media)))
+
+    def test_rejects_html_error_page_served_with_200(self) -> None:
+        page = "<!DOCTYPE html><html><body>Page not found</body></html>"
+        self.assertFalse(geo_probe.has_llms_text(self.result(page, "text/html")))
+        self.assertFalse(geo_probe.has_llms_text(self.result(page, "text/plain")))
+
+    def test_rejects_short_body_and_other_status(self) -> None:
+        self.assertFalse(geo_probe.has_llms_text(self.result("too short", "text/plain")))
+        self.assertFalse(geo_probe.has_llms_text(self.result(self.TEXT, "text/plain", 404)))
+
+
 if __name__ == "__main__":
     unittest.main()
