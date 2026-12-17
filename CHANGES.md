@@ -1,3 +1,8 @@
+# Unreleased
+
+- Add APAC benchmarks, linked SVG badges, scheduled artifacts, welcome automation and contribution guides.
+- Restrict benchmark redirects to the original HTTPS host. Initialize TLS only when an HTTPS connection is needed.
+
 # Changes in wave1-package-v6 (from v5)
 
 Addressed all CTO security retest findings (`retest-v5-v3/review-wave1-v5.md`):

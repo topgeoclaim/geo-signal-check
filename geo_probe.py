@@ -377,10 +377,11 @@ def fetch_url(
     max_redirects: int = MAX_REDIRECTS,
     raise_on_ssrf: bool = False,
     deadline: float | None = None,
+    same_origin: bool = False,
 ) -> dict[str, Any]:
     """Fetch a public URL with pinned-IP connection, per-hop SSRF validation, and total deadline."""
     current_url = url
-    ssl_ctx = ssl.create_default_context()
+    ssl_ctx = None
     effective_deadline = deadline if deadline is not None else (time.monotonic() + DEFAULT_TOTAL_TIMEOUT)
 
     for hop in range(max_redirects + 1):
@@ -415,6 +416,8 @@ def fetch_url(
         conn: http.client.HTTPConnection | None = None
         try:
             if target["scheme"] == "https":
+                if ssl_ctx is None:
+                    ssl_ctx = ssl.create_default_context()
                 conn = _PinnedHTTPSConnection(
                     pinned_ip=target["pinned_ip"],
                     original_host=target["host"],
@@ -478,6 +481,11 @@ def fetch_url(
                         "error": f"Exceeded maximum redirects ({max_redirects}).",
                     }
                 current_url = urllib.parse.urljoin(target["url"], location.strip())
+                if same_origin:
+                    dest = urllib.parse.urlsplit(current_url)
+                    if dest.scheme != "https" or dest.netloc.lower() != urllib.parse.urlsplit(url).netloc.lower():
+                        return {"ok": False, "status": status, "final_url": target["url"],
+                                "content_type": "", "body": "", "error": "Off-origin redirect"}
                 continue
 
             chunks: list[bytes] = []
@@ -615,12 +623,23 @@ def extract_html_signals(html: str) -> dict[str, Any]:
     }
 
 
+def has_llms_text(result):
+    media = result.get("content_type", "").partition(";")[0].strip().lower()
+    body = result["body"].strip().lstrip("\ufeff").strip()
+    return (result["ok"] and result.get("status") == 200
+            and media in ("text/plain", "text/markdown")
+            and len(body) >= 20
+            and not re.search(r"<(?:!doctype\s+html|html|head|body)\b", body[:1024], re.I))
+
+
 def inspect_site(
     raw_url: str,
     timeout: float = DEFAULT_TIMEOUT,
     total_timeout: float = DEFAULT_TOTAL_TIMEOUT,
     deadline: float | None = None,
+    same_origin: bool = False,
 ) -> dict[str, Any]:
+    policy = {"same_origin": True} if same_origin else {}
     clamped_timeout = max(0.05, min(float(timeout), float(MAX_TIMEOUT)))
     clamped_total = max(0.05, min(float(total_timeout), float(MAX_TOTAL_TIMEOUT)))
     local_deadline = time.monotonic() + clamped_total
@@ -640,11 +659,11 @@ def inspect_site(
         origin = f"{parsed.scheme}://{parsed.netloc}"
 
         page = fetch_url(
-            target_url, timeout=clamped_timeout, raise_on_ssrf=True, deadline=effective_deadline
+            target_url, timeout=clamped_timeout, raise_on_ssrf=True, deadline=effective_deadline, **policy
         )
-        robots = fetch_url(f"{origin}/robots.txt", timeout=clamped_timeout, deadline=effective_deadline)
-        llms = fetch_url(f"{origin}/llms.txt", timeout=clamped_timeout, deadline=effective_deadline)
-        sitemap = fetch_url(f"{origin}/sitemap.xml", timeout=clamped_timeout, deadline=effective_deadline)
+        robots = fetch_url(f"{origin}/robots.txt", timeout=clamped_timeout, deadline=effective_deadline, **policy)
+        llms = fetch_url(f"{origin}/llms.txt", timeout=clamped_timeout, deadline=effective_deadline, **policy)
+        sitemap = fetch_url(f"{origin}/sitemap.xml", timeout=clamped_timeout, deadline=effective_deadline, **policy)
 
     html_sig = extract_html_signals(page["body"]) if page["ok"] else {
         "title_present": False,
@@ -663,11 +682,12 @@ def inspect_site(
             "severity": "high",
             "detail": f"Target URL returned {page.get('error', 'an error')}.",
         })
-    if not llms["ok"] or len(llms["body"].strip()) < 20:
+    llms_present = has_llms_text(llms)
+    if not llms_present:
         gaps.append({
             "code": "MISSING_LLMS_TXT",
             "severity": "medium",
-            "detail": "No public /llms.txt file was observed at the site root.",
+            "detail": "No eligible plain text or Markdown /llms.txt file was observed at the site root.",
         })
     if not sitemap["ok"]:
         gaps.append({
@@ -705,12 +725,14 @@ def inspect_site(
         "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "target_url": target_url,
         "http_status": page["status"],
+        **({"homepage_html": page.get("content_type", "").split(";")[0].strip().lower()
+            in ("text/html", "application/xhtml+xml")} if same_origin else {}),
         "technical_readiness_score": score,
         "score_note": SCORE_NOTE,
         "signals": {
             "robots_txt_present": robots["ok"],
             "robots_ai_crawlers_blocked": blocked_ai,
-            "llms_txt_present": llms["ok"] and len(llms["body"].strip()) >= 20,
+            "llms_txt_present": llms_present,
             "sitemap_xml_present": sitemap["ok"],
             **html_sig,
         },
@@ -755,4 +777,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())
