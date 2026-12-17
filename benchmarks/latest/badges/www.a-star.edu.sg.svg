@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="32" viewBox="0 0 224 32" role="img" aria-labelledby="title">
+  <title id="title">www.a-star.edu.sg · AI-Search Ready 60/100 · technical signals only</title>
+  <a href="https://topgeoclaim.com/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=tgc-badge-loop-1218&amp;utm_content=cta-top" target="_top">
+    <rect width="224" height="32" rx="7" fill="#1B303C"/>
+    <path d="M152 0H217Q224 0 224 7V25Q224 32 217 32H152Z" fill="#CBDDE9"/>
+    <path fill="#FD802E" d="M16 6L19 13L26 16L19 19L16 26L13 19L6 16L13 13Z"/>
+    <g font-family="Verdana,Arial,sans-serif" font-weight="bold" font-size="12" text-anchor="middle">
+      <text fill="white" x="88" y="21">AI-Search Ready</text>
+      <text fill="#233D4C" x="188" y="21">60/100</text>
+    </g>
+  </a>
+</svg>

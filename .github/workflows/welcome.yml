@@ -1,0 +1,24 @@
+name: Welcome contributors
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+# No checkout, external actions, PR code, or user-supplied text.
+permissions:
+  issues: write
+jobs:
+  welcome:
+    if: github.event.sender.type == 'User' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Welcome the author
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" \
+            -f body='Thanks for contributing! Please check CONTRIBUTING.md for the offline tests and domain review rules. Use fictional examples and remove any credentials, customer data or private URLs.'

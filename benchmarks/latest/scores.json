@@ -1,0 +1,572 @@
+[
+  {
+    "domain": "www.nationalgallery.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:17Z",
+    "score": 100,
+    "reason": "",
+    "gaps": [],
+    "region": "SG"
+  },
+  {
+    "domain": "www.nsw.gov.au",
+    "status": 200,
+    "checked": "2026-12-17T21:03:23Z",
+    "score": 90,
+    "reason": "",
+    "gaps": [
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "AU"
+  },
+  {
+    "domain": "www.australia.com",
+    "status": 200,
+    "checked": "2026-12-17T21:03:26Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_SITEMAP_XML"
+    ],
+    "region": "AU"
+  },
+  {
+    "domain": "www.changiairport.com",
+    "status": 200,
+    "checked": "2026-12-17T21:03:06Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.chula.ac.th",
+    "status": 200,
+    "checked": "2026-12-17T21:03:47Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "TH"
+  },
+  {
+    "domain": "www.dbs.com.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:09Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.edb.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:02:57Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:02:54Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.japan.go.jp",
+    "status": 200,
+    "checked": "2026-12-17T21:03:40Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "JP"
+  },
+  {
+    "domain": "www.mom.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:02:55Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.sydney.edu.au",
+    "status": 200,
+    "checked": "2026-12-17T21:03:19Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "AU"
+  },
+  {
+    "domain": "www.ura.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:00Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.visitsingapore.com",
+    "status": 200,
+    "checked": "2026-12-17T21:03:06Z",
+    "score": 85,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.healthhub.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:06Z",
+    "score": 75,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.hku.hk",
+    "status": 200,
+    "checked": "2026-12-17T21:03:32Z",
+    "score": 75,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "HK"
+  },
+  {
+    "domain": "www.singtel.com",
+    "status": 200,
+    "checked": "2026-12-17T21:03:09Z",
+    "score": 75,
+    "reason": "",
+    "gaps": [
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.iras.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:02:55Z",
+    "score": 70,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.polyu.edu.hk",
+    "status": 200,
+    "checked": "2026-12-17T21:03:36Z",
+    "score": 70,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML"
+    ],
+    "region": "HK"
+  },
+  {
+    "domain": "www.a-star.edu.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:16Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.anu.edu.au",
+    "status": 200,
+    "checked": "2026-12-17T21:03:25Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "AU"
+  },
+  {
+    "domain": "www.enterprisesg.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:02:58Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "AI_CRAWLERS_DISALLOWED"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.mas.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:02:57Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.moe.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:03Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.nhb.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:18Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.unsw.edu.au",
+    "status": 200,
+    "checked": "2026-12-17T21:03:20Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "AU"
+  },
+  {
+    "domain": "www.vic.gov.au",
+    "status": 200,
+    "checked": "2026-12-17T21:03:28Z",
+    "score": 60,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "AU"
+  },
+  {
+    "domain": "www.kaist.ac.kr",
+    "status": 200,
+    "checked": "2026-12-17T21:03:44Z",
+    "score": 50,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "KR"
+  },
+  {
+    "domain": "www.ocbc.com",
+    "status": 200,
+    "checked": "2026-12-17T21:03:13Z",
+    "score": 50,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.uob.com.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:12Z",
+    "score": 50,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_JSONLD_SCHEMA",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.auckland.ac.nz",
+    "status": 200,
+    "checked": "2026-12-17T21:03:33Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "NZ"
+  },
+  {
+    "domain": "www.japan.travel",
+    "status": 200,
+    "checked": "2026-12-17T21:03:44Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "JP"
+  },
+  {
+    "domain": "www.kyoto-u.ac.jp",
+    "status": 200,
+    "checked": "2026-12-17T21:03:40Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "JP"
+  },
+  {
+    "domain": "www.lta.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:00Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.nparks.gov.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:04Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.ntu.edu.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:14Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "SG"
+  },
+  {
+    "domain": "www.ntu.edu.tw",
+    "status": 200,
+    "checked": "2026-12-17T21:03:43Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "TW"
+  },
+  {
+    "domain": "www.u-tokyo.ac.jp",
+    "status": 200,
+    "checked": "2026-12-17T21:03:38Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "JP"
+  },
+  {
+    "domain": "www.um.edu.my",
+    "status": 200,
+    "checked": "2026-12-17T21:03:45Z",
+    "score": 45,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA"
+    ],
+    "region": "MY"
+  },
+  {
+    "domain": "www.cuhk.edu.hk",
+    "status": 200,
+    "checked": "2026-12-17T21:03:35Z",
+    "score": 35,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "HK"
+  },
+  {
+    "domain": "www.gov.hk",
+    "status": 200,
+    "checked": "2026-12-17T21:03:36Z",
+    "score": 35,
+    "reason": "",
+    "gaps": [
+      "MISSING_LLMS_TXT",
+      "MISSING_SITEMAP_XML",
+      "MISSING_JSONLD_SCHEMA",
+      "MISSING_META_DESCRIPTION"
+    ],
+    "region": "HK"
+  },
+  {
+    "domain": "www.govt.nz",
+    "status": 403,
+    "checked": "2026-12-17T21:03:30Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "NZ"
+  },
+  {
+    "domain": "www.hdb.gov.sg",
+    "status": 403,
+    "checked": "2026-12-17T21:03:03Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "SG"
+  },
+  {
+    "domain": "www.monash.edu",
+    "status": 403,
+    "checked": "2026-12-17T21:03:21Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "AU"
+  },
+  {
+    "domain": "www.nlb.gov.sg",
+    "status": 202,
+    "checked": "2026-12-17T21:03:00Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "SG"
+  },
+  {
+    "domain": "www.nus.edu.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:12Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "SG"
+  },
+  {
+    "domain": "www.otago.ac.nz",
+    "status": 403,
+    "checked": "2026-12-17T21:03:30Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "NZ"
+  },
+  {
+    "domain": "www.singaporeair.com",
+    "status": 404,
+    "checked": "2026-12-17T21:03:09Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "SG"
+  },
+  {
+    "domain": "www.smu.edu.sg",
+    "status": 200,
+    "checked": "2026-12-17T21:03:14Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "SG"
+  },
+  {
+    "domain": "www.uq.edu.au",
+    "status": 0,
+    "checked": "2026-12-17T21:03:23Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "AU"
+  },
+  {
+    "domain": "www.wgtn.ac.nz",
+    "status": 403,
+    "checked": "2026-12-17T21:03:33Z",
+    "score": null,
+    "reason": "no eligible HTML",
+    "gaps": [],
+    "region": "NZ"
+  }
+]

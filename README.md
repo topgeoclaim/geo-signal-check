@@ -33,6 +33,33 @@ Run the included offline unit and SSRF defense tests:
 python -B -m unittest discover -s tests -v
 ```
 
+## APAC benchmarks and linked badges
+
+[Browse the public leaderboard](benchmarks/latest/README.md) · [Inspect observations](benchmarks/latest/scores.json) · [Suggest a domain](CONTRIBUTING.md)
+
+The table ranks observable technical signals within this sample. A higher score does not imply endorsement, compliance or better placement. Network failures, access controls and incomplete responses can affect the result. Only HTTP 200 HTML homepages with a title receive a badge. Unavailable sites remain visible without a score.
+
+Generate a fresh SVG for a public host or measure the reviewed [APAC domain list](benchmarks/domains.csv). Use a new output folder for each run.
+
+```sh
+python -B benchmark.py --badge www.edb.gov.sg > readiness.svg
+python -B benchmark.py --out report
+```
+
+The first command checks the live host each time and exits nonzero when it cannot issue a badge. Publish only after a successful run. For a static embed use the generated file or a matching SVG from the [snapshot](benchmarks/latest/badges). Keep the surrounding link because image viewers may disable links inside SVG.
+
+```md
+[![AI-Search Ready for www.edb.gov.sg](benchmarks/latest/badges/www.edb.gov.sg.svg)](https://topgeoclaim.com/?utm_source=github&utm_medium=readme&utm_campaign=tgc-badge-loop-1218)
+```
+
+```html
+<a href="https://topgeoclaim.com/?utm_source=github&utm_medium=readme&utm_campaign=tgc-badge-loop-1218"><img src="readiness.svg" alt="AI-Search Ready technical score"></a>
+```
+
+**Method.** Start at 100. Subtract 25 each for missing JSON-LD and an explicit root block for a checked AI crawler, 15 each for missing sitemap and missing or invalid llms.txt (HTTP 200, text/plain or text/markdown, at least 20 characters, no HTML document markup at the start), and 10 for a missing description. Floor at zero. This reuses the CLI rules, including their limits. A successful HTTP response may still be a challenge page. Metadata files are checked for availability, not full validity. Region labels describe the sample, not hosting location.
+
+**Network and refresh.** Only anonymous HTTPS GETs of the homepage and three public files, with same-host redirects, per-hop IP validation, 256 KiB per response and an 18-second budget per site. At most three sites run concurrently. After merge, the weekly or manually dispatched default-branch workflow produces a summary and a seven-day artifact. It never pushes to the repository. The checked-in snapshot stays dated until a reviewed refresh. The separate welcome workflow posts fixed guidance for newly opened human issues and pull requests without checking out code.
+
 ## Included Ecosystem Shells
 
 | Folder / File | Ecosystem | What It Does |
@@ -61,6 +88,6 @@ python -B -m unittest discover -s tests -v
 - Never wire arbitrary or untrusted external URLs into these native templates; for untrusted URLs, invoke `geo_probe.py` directly.
 
 ## Privacy & License
-- All examples and tests use reserved fictional domains (`example.com`, `example.test`).
-- Links to [app.topgeoclaim.com](https://app.topgeoclaim.com) for optional full public checks.
+- The APAC observations cover public sites. The original offline examples use reserved domains (`example.com`, `example.test`).
+- Links to [app.topgeoclaim.com](https://app.topgeoclaim.com/?utm_source=github&utm_medium=readme&utm_campaign=tgc-badge-loop-1218) for optional full public checks.
 - MIT License. See [LICENSE](LICENSE).
