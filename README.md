@@ -91,3 +91,23 @@ The first command checks the live host each time and exits nonzero when it canno
 - The APAC observations cover public sites. The original offline examples use reserved domains (`example.com`, `example.test`).
 - Links to [app.topgeoclaim.com](https://app.topgeoclaim.com/?utm_source=github&utm_medium=readme&utm_campaign=tgc-badge-loop-1218) for optional full public checks.
 - MIT License. See [LICENSE](LICENSE).
+
+## Install the MCP server
+
+<!-- mcp-name: io.github.topgeoclaim/geo-signal-check -->
+
+After the package is on PyPI:
+
+```json
+{"mcpServers": {"geo-signal-check": {"command": "uvx", "args": ["topgeoclaim-geo-probe"]}}}
+```
+
+## Use as a GitHub Action
+
+Available after release v0.1.0:
+
+```yaml
+- uses: topgeoclaim/geo-signal-check@v0.1.0
+  with:
+    url: https://example.com
+```
