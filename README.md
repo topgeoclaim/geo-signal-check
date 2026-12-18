@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-mark.svg" alt="TopGEOClaim GEO Signal Probe — Read-only public AI-search technical readability inspector" width="820">
+<img src="./assets/geo-signal-check.svg" alt="GEO Signal Check. Check AI search readability on public web pages. Read-only. Zero dependencies. A scan line crosses a page of code." width="820">
 
 <br>
 
