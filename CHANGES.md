@@ -1,5 +1,6 @@
 # Unreleased
 
+- Add offline APAC leaderboard and domain lookup pages generated from the checked-in snapshot.
 - Add APAC benchmarks, linked SVG badges, scheduled artifacts, welcome automation and contribution guides.
 - Restrict benchmark redirects to the original HTTPS host. Initialize TLS only when an HTTPS connection is needed.
 

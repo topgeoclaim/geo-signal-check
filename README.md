@@ -37,6 +37,8 @@ python -B -m unittest discover -s tests -v
 
 [Browse the public leaderboard](benchmarks/latest/README.md) · [Inspect observations](benchmarks/latest/scores.json) · [Suggest a domain](CONTRIBUTING.md)
 
+Open the [offline leaderboard](benchmarks/web/index.html) or [domain lookup](benchmarks/web/lookup.html) straight from disk, with no server or build step. Regenerate both pages from the checked-in snapshot with `python -B benchmark_web.py`; run `python -B benchmark_web.py --check` to check for differences. Lookup stays in your browser and makes no live check.
+
 The table ranks observable technical signals within this sample. A higher score does not imply endorsement, compliance or better placement. Network failures, access controls and incomplete responses can affect the result. Only HTTP 200 HTML homepages with a title receive a badge. Unavailable sites remain visible without a score.
 
 Generate a fresh SVG for a public host or measure the reviewed [APAC domain list](benchmarks/domains.csv). Use a new output folder for each run.
