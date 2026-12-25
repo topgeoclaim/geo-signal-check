@@ -1,1 +1,2 @@
 exclude tests/test_benchmark.py
+exclude tests/test_benchmark_web.py
