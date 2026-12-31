@@ -70,6 +70,7 @@ The first command checks the live host each time and exits nonzero when it canno
 | `n8n/tgc-geo-signal-workflow.json` | n8n Creator Hub | Importable workflow template restricted to **manually allowlisted public `https://` origins only** (`Validate Trusted Origin` pre-flight node -> Homepage & `/llms.txt` -> Merge -> Signal summary) |
 | `dify/tgc-geo-signal-workflow.yml` | Dify | Minimal importable DSL workflow restricted to **manually allowlisted public `https://` origins only** (Start node `select` allowlist -> Homepage & `/llms.txt` HTTP status codes) |
 | `examples/outbound-signal-adapter.py` | Compatible outbound tools | Neutral signal adapter returning structured JSON gaps for fictional `example.com` testing |
+| `examples/mcp-client-setup.md` | Claude Desktop / Cursor | Copy-pasteable stdio MCP config snippet and sample audit prompts for `geo_probe_mcp` |
 | `tests/test_ssrf_and_probe.py` | Test suite | Offline tests for CGNAT/private/IPv6/redirect SSRF blocking, DNS & preparation-delay deadline enforcement, error-path redaction, and MCP oversized-line/blank-line handling |
 
 ## Security & Network Boundaries (By Component)
@@ -95,6 +96,8 @@ The first command checks the live host each time and exits nonzero when it canno
 ## Install the MCP server
 
 <!-- mcp-name: io.github.topgeoclaim/geo-signal-check -->
+
+For a local checkout setup with Claude Desktop and Cursor, see [examples/mcp-client-setup.md](examples/mcp-client-setup.md).
 
 After the package is on PyPI:
 
